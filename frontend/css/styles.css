@@ -826,3 +826,67 @@ body {
 }
 
 /* Fin de estilos sección Login */
+
+/* INICIO ESTILO INDEX */
+
+
+:root {
+  --bs-primary: #7c4dff;
+  --bs-primary-rgb: 124, 77, 255;
+  --af-purple-hover: #6534f5;
+  --af-purple-soft: #f2edff;
+  --af-dark-banner: #1d1238;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #181326;
+}
+
+/* Sobrescribir color primario de Bootstrap al morado de AutoFlow */
+.btn-primary {
+  --bs-btn-bg: #7c4dff;
+  --bs-btn-border-color: #7c4dff;
+  --bs-btn-hover-bg: #6534f5;
+  --bs-btn-hover-border-color: #6534f5;
+  --bs-btn-active-bg: #5828e0;
+  --bs-btn-active-border-color: #5828e0;
+}
+
+.bg-purple-soft { background-color: #f2edff !important; }
+.bg-chat-wrapper { background-color: #efe9fe !important; }
+.bg-chat-bot { background-color: #e7f8eb !important; }
+.bg-dark-banner { background-color: var(--af-dark-banner) !important; }
+.text-purple { color: #7c4dff !important; }
+
+/* Quitar fondo azul, bordes de enfoque y flecha por defecto de Bootstrap */
+#faqAutoFlow .accordion-item {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #eceaf3;
+}
+
+#faqAutoFlow .accordion-button {
+  background-color: transparent !important;
+  color: #181326 !important;
+  box-shadow: none !important;
+  padding-top: 1.5rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Reemplazar la flecha de Bootstrap por los iconos morados "-" y "+" */
+#faqAutoFlow .accordion-button::after {
+  background-image: none !important;
+  font-family: "bootstrap-icons";
+  content: "\F2EA"; /* Icono "-" (bi-dash) cuando está abierto */
+  color: #7c4dff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  width: auto;
+  height: auto;
+  transform: none !important;
+}
+
+#faqAutoFlow .accordion-button.collapsed::after {
+  content: "\F4FE"; /* Icono "+" (bi-plus) cuando está cerrado */
+}
