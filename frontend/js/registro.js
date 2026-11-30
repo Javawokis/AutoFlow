@@ -158,6 +158,25 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         console.log("Registro válido:", datos);
 
+        // Obtener los usuarios que ya existen en localStorage
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+        // Verificar que el correo no esté registrado
+        const usuarioExiste = usuarios.some(
+            usuario => usuario.email === datos.email
+        );
+
+        if (usuarioExiste) {
+            alert("Este correo electrónico ya está registrado.");
+            return;
+        }
+
+        // Agregar el nuevo usuario al arreglo
+        usuarios.push(datos);
+
+        // Guardar los usuarios actualizados en localStorage
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
         alert("¡Cuenta creada con éxito!");
         form.reset();
         form.querySelectorAll(".is-valid, .is-invalid").forEach((el) =>
