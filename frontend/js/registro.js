@@ -6,6 +6,11 @@
 // clave "usuarios" -> arreglo de objetos { email: "...", password: "..." }
 // La contraseña debe estar codificada con Base64 al guardarla.
 
+//Inicio Redirección a la página de inicio
+function redirigirAInicio() {
+    window.location.href = "index.html";
+}
+//Fin Redirección a la página de inicio
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("login-form");
     if (!form) return;
@@ -109,6 +114,13 @@ document.addEventListener("DOMContentLoaded", () => {
         usuario.classList.add("is-valid");
         password.classList.add("is-valid");
         mostrarAlerta("Inicio de sesión correcto.", "success");
+        alert("¡Cuenta creada con éxito!");
+        form.reset();
+        form.querySelectorAll(".is-valid, .is-invalid").forEach((el) =>
+            el.classList.remove("is-valid", "is-invalid")
+        );
+
+        redirigirAInicio();
     });
 
     // Al editar un campo, se quita su marca de error y el aviso anterior.
