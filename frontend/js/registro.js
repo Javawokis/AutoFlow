@@ -2,6 +2,11 @@
 // Validación del formulario de registro (#formRegistro) usando las clases
 // is-valid / is-invalid de Bootstrap y los .invalid-feedback del HTML.
 
+//Inicio Redirección a la página de inicio
+function redirigirAInicio() {
+    window.location.href = "index.html";
+}
+//Fin Redirección a la página de inicio
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("formRegistro");
     if (!form) return;
@@ -158,5 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
         form.querySelectorAll(".is-valid, .is-invalid").forEach((el) =>
             el.classList.remove("is-valid", "is-invalid")
         );
+
+        redirigirAInicio();
     });
 });
